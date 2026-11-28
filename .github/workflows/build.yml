@@ -12,12 +12,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: unzip -o Master-Tuning-Lab-1.1-source.zip -d source
-      - name: Fix Java error
-        run: |
-          sed -i '/Button shareLab=/s/\bshare\b/labShare/g' source/app/src/main/java/hu/mastercontrol/MainActivity.java
+      - run: unzip -o Master-Tuning-Lab-1.2-source.zip -d source
       - run: gradle -p source --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Master-Tuning-APK
+          name: Master-Tuning-1.2-APK
           path: source/app/build/outputs/apk/debug/app-debug.apk
