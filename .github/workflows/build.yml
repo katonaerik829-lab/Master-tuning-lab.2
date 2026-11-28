@@ -13,6 +13,9 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: unzip -o Master-Tuning-Lab-1.1-source.zip -d source
+      - name: Fix Java error
+        run: |
+          sed -i '/Button shareLab=/s/\bshare\b/labShare/g' source/app/src/main/java/hu/mastercontrol/MainActivity.java
       - run: gradle -p source --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
